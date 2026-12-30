@@ -4,7 +4,6 @@
 
   var MAX_HISTORY = 80;
   var MAX_LAYERS = 5;
-  var MAX_BOARD_TOTAL = 25;
   var MIN_BOARD_ORIG = 2;
 
   var PRESET_COLORS = [
@@ -360,32 +359,14 @@
    * Enforce board grid constraints:
    * - origCols >= 2, origRows >= 2
    * - extLeft/Right/Top/Bottom >= 0
-   * - extLeft + origCols + extRight <= 25
-   * - extTop + origRows + extBottom <= 25
    */
   function normalizeBoardGrid(board) {
-    board.origCols = CBD.geo.clamp(Math.round(board.origCols || 4), MIN_BOARD_ORIG, MAX_BOARD_TOTAL);
-    board.origRows = CBD.geo.clamp(Math.round(board.origRows || 4), MIN_BOARD_ORIG, MAX_BOARD_TOTAL);
+    board.origCols = Math.max(MIN_BOARD_ORIG, Math.round(board.origCols || 4));
+    board.origRows = Math.max(MIN_BOARD_ORIG, Math.round(board.origRows || 4));
     board.extLeft = Math.max(0, Math.round(board.extLeft || 0));
     board.extRight = Math.max(0, Math.round(board.extRight || 0));
     board.extTop = Math.max(0, Math.round(board.extTop || 0));
     board.extBottom = Math.max(0, Math.round(board.extBottom || 0));
-
-    var maxExtX = MAX_BOARD_TOTAL - board.origCols;
-    if (board.extLeft + board.extRight > maxExtX) {
-      var overflowX = board.extLeft + board.extRight - maxExtX;
-      var subR = Math.min(board.extRight, overflowX);
-      board.extRight -= subR;
-      board.extLeft = Math.max(0, board.extLeft - (overflowX - subR));
-    }
-
-    var maxExtY = MAX_BOARD_TOTAL - board.origRows;
-    if (board.extTop + board.extBottom > maxExtY) {
-      var overflowY = board.extTop + board.extBottom - maxExtY;
-      var subB = Math.min(board.extBottom, overflowY);
-      board.extBottom -= subB;
-      board.extTop = Math.max(0, board.extTop - (overflowY - subB));
-    }
   }
 
   function refreshDefaultNamesForLang() {
@@ -405,7 +386,6 @@
   CBD.store = {
     MAX_HISTORY: MAX_HISTORY,
     MAX_LAYERS: MAX_LAYERS,
-    MAX_BOARD_TOTAL: MAX_BOARD_TOTAL,
     MIN_BOARD_ORIG: MIN_BOARD_ORIG,
     PRESET_COLORS: PRESET_COLORS,
     uid: uid,

@@ -84,7 +84,7 @@
     boardOrigSize: 'Base Rectangle Grid (min 2)',
     colsLabel: 'Cols (W)',
     rowsLabel: 'Rows (H)',
-    boardExtendTitle: 'Outward Tiling (max 25×25 total)',
+    boardExtendTitle: 'Outward Tiling',
     extLeft: 'Left',
     extRight: 'Right',
     extTop: 'Top',

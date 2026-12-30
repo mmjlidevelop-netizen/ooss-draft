@@ -478,6 +478,7 @@
   }
 
   function makeStepper(labelText, value, min, max, onChange) {
+    var hasMax = max != null && isFinite(max);
     var box = document.createElement('div');
     box.className = 'stepper-field';
     var lbl = document.createElement('span');
@@ -501,12 +502,12 @@
     inp.type = 'number';
     inp.className = 'step-input';
     inp.min = String(min);
-    inp.max = String(max);
+    if (hasMax) inp.max = String(max);
     inp.value = String(value);
     inp.addEventListener('change', function () {
       var v = parseInt(inp.value, 10);
       if (isNaN(v)) v = value;
-      v = CBD.geo.clamp(v, min, max);
+      v = hasMax ? CBD.geo.clamp(v, min, max) : Math.max(min, v);
       onChange(v);
     });
 
@@ -514,9 +515,9 @@
     btnPlus.type = 'button';
     btnPlus.className = 'step-btn';
     btnPlus.textContent = '+';
-    btnPlus.disabled = value >= max;
+    btnPlus.disabled = hasMax && value >= max;
     btnPlus.addEventListener('click', function () {
-      if (value < max) onChange(value + 1);
+      if (!hasMax || value < max) onChange(value + 1);
     });
 
     ctrl.appendChild(btnMinus);
@@ -554,13 +555,11 @@
 
     var origGrid = document.createElement('div');
     origGrid.className = 'two-col';
-    var maxOrigC = isDefaultMode ? 25 : (25 - (board.extLeft + board.extRight));
-    var maxOrigR = isDefaultMode ? 25 : (25 - (board.extTop + board.extBottom));
-    origGrid.appendChild(makeStepper(t('colsLabel'), board.origCols, 2, Math.max(2, maxOrigC), function (v) {
+    origGrid.appendChild(makeStepper(t('colsLabel'), board.origCols, 2, null, function (v) {
       board.origCols = v;
       commit(true);
     }));
-    origGrid.appendChild(makeStepper(t('rowsLabel'), board.origRows, 2, Math.max(2, maxOrigR), function (v) {
+    origGrid.appendChild(makeStepper(t('rowsLabel'), board.origRows, 2, null, function (v) {
       board.origRows = v;
       commit(true);
     }));
@@ -582,22 +581,20 @@
 
       var extGrid = document.createElement('div');
       extGrid.className = 'two-col';
-      var remX = 25 - bounds.totalCols;
-      var remY = 25 - bounds.totalRows;
 
-      extGrid.appendChild(makeStepper(t('extLeft'), board.extLeft, 0, board.extLeft + remX, function (v) {
+      extGrid.appendChild(makeStepper(t('extLeft'), board.extLeft, 0, null, function (v) {
         board.extLeft = v;
         commit(true);
       }));
-      extGrid.appendChild(makeStepper(t('extRight'), board.extRight, 0, board.extRight + remX, function (v) {
+      extGrid.appendChild(makeStepper(t('extRight'), board.extRight, 0, null, function (v) {
         board.extRight = v;
         commit(true);
       }));
-      extGrid.appendChild(makeStepper(t('extTop'), board.extTop, 0, board.extTop + remY, function (v) {
+      extGrid.appendChild(makeStepper(t('extTop'), board.extTop, 0, null, function (v) {
         board.extTop = v;
         commit(true);
       }));
-      extGrid.appendChild(makeStepper(t('extBottom'), board.extBottom, 0, board.extBottom + remY, function (v) {
+      extGrid.appendChild(makeStepper(t('extBottom'), board.extBottom, 0, null, function (v) {
         board.extBottom = v;
         commit(true);
       }));

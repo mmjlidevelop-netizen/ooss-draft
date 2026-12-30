@@ -84,7 +84,7 @@
     boardOrigSize: '原始矩形格數（最小 2）',
     colsLabel: '寬（欄）',
     rowsLabel: '高（列）',
-    boardExtendTitle: '向外密鋪延伸（總計最多 25×25）',
+    boardExtendTitle: '向外密鋪延伸',
     extLeft: '向左',
     extRight: '向右',
     extTop: '向上',

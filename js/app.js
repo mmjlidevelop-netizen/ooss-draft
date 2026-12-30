@@ -629,21 +629,21 @@
       var be = interaction.obj;
       var uv = CBD.geo.imageToBoard(be, imgPt.x, imgPt.y, interaction.H);
       if (!uv || !interaction.startUv) return;
+      if (!CBD.geo.boardToImage(be, uv.u, uv.v, interaction.H)) return;
       var du = uv.u - interaction.startUv.u;
       var dv = uv.v - interaction.startUv.v;
+      if (!isFinite(du) || !isFinite(dv)) return;
       var side = interaction.side;
-      var maxExtX = CBD.store.MAX_BOARD_TOTAL - be.origCols;
-      var maxExtY = CBD.store.MAX_BOARD_TOTAL - be.origRows;
       var prev = be.extLeft + ',' + be.extRight + ',' + be.extTop + ',' + be.extBottom;
 
       if (side === 'left') {
-        be.extLeft = CBD.geo.clamp(interaction.origExt.left + Math.round(-du), 0, maxExtX - be.extRight);
+        be.extLeft = Math.max(0, interaction.origExt.left + Math.round(-du));
       } else if (side === 'right') {
-        be.extRight = CBD.geo.clamp(interaction.origExt.right + Math.round(du), 0, maxExtX - be.extLeft);
+        be.extRight = Math.max(0, interaction.origExt.right + Math.round(du));
       } else if (side === 'top') {
-        be.extTop = CBD.geo.clamp(interaction.origExt.top + Math.round(dv), 0, maxExtY - be.extBottom);
+        be.extTop = Math.max(0, interaction.origExt.top + Math.round(dv));
       } else if (side === 'bottom') {
-        be.extBottom = CBD.geo.clamp(interaction.origExt.bottom + Math.round(-dv), 0, maxExtY - be.extTop);
+        be.extBottom = Math.max(0, interaction.origExt.bottom + Math.round(-dv));
       }
       var after = be.extLeft + ',' + be.extRight + ',' + be.extTop + ',' + be.extBottom;
       if (prev !== after) interaction.moved = true;

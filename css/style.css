@@ -794,7 +794,7 @@ html, body {
 
 .two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6px;
 }
 
@@ -803,6 +803,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .stepper-label {
@@ -813,6 +814,7 @@ html, body {
 .stepper-ctrl {
   display: flex;
   align-items: center;
+  min-width: 0;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -820,6 +822,7 @@ html, body {
 }
 
 .step-btn {
+  flex: 0 0 26px;
   width: 26px;
   height: 26px;
   border: none;
@@ -840,7 +843,8 @@ html, body {
 }
 
 .step-input {
-  flex: 1;
+  flex: 1 1 0;
+  width: 0;
   min-width: 0;
   height: 26px;
   border: none;

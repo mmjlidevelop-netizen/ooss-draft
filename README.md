@@ -28,7 +28,7 @@
   - 分頁支援單擊切換、雙擊改名、拖曳排序、滑鼠懸停預覽縮圖與解析度、右鍵刪除。
 - **單應性（Homography）透視棋盤**
   - 點選原始矩形的 4 個角點（左上 → 右上 → 右下 → 左下）即可自動計算精確透視變形。
-  - 原始矩形格數最小 `2×2`，可向 **左 / 右 / 上 / 下** 四個方向進行透視密鋪延伸，總格數最高可達 `25×25`。
+  - 原始矩形格數最小 `2×2`，可向 **左 / 右 / 上 / 下** 四個方向自由進行透視密鋪延伸，無格數上限。
   - 支援直接拖曳四角、邊中點、中心平移點與綠色延伸控制點；亦可搭配數字鍵 `1–4` 勾選角點並以 `WASD` 進行像素級微調（預設 `10px`、`Alt` `1px`、`Shift` `100px`），或直接輸入精確像素座標。
   - 可自訂填色圖案（**斜紋 / 直紋 / 橫紋**）、**2～4 階灰階明度**、填色透明度、格線顏色與粗細。
 - **智慧定位點貼合（Snap to Grid）與動態綁定**
@@ -64,7 +64,7 @@
 3. 放完第 4 點後會自動切回 **選取（`V`）** 工具，你可以：
    - **拖曳校正：** 拖曳四角圓點 `1–4`、四邊菱形中點或中央移動點對齊地面格線。
    - **鍵盤精細微調：** 按數字鍵 `1`～`4`（支援小鍵盤）勾選要微調的角點（圓點變為琥珀色），再用 `W / A / S / D` 微調位置（預設 `10px`、按住 `Alt` `1px`、按住 `Shift` `100px`）。
-   - **向外延伸密鋪：** 拖曳棋盤外側的綠色 `↔` / `↕` 控制點，或在右側面板調整 **向左 / 向右 / 向上 / 向下** 延伸格數，將棋盤擴展至整個畫面（總計最多 `25×25`）。
+   - **向外延伸密鋪：** 拖曳棋盤外側的綠色 `↔` / `↕` 控制點，或在右側面板調整 **向左 / 向右 / 向上 / 向下** 延伸格數，將棋盤自由擴展至整個畫面。
    - **調整外觀：** 在右側面板切換斜紋／直紋／橫紋、灰階數量（2～4）、透明度與格線樣式，讓背景圖案與格線都清楚易讀。
 
 #### 步驟 3：繪製路線、鏡子與文字標註
@@ -161,7 +161,7 @@ ooss-draft/
   - Tabs support click to switch, double-click to rename, drag-and-drop reordering, hover thumbnail/dimension preview, and right-click to delete.
 - **Homography-Based Perspective Checkerboard**
   - Define a base rectangle by clicking 4 corners (Top-Left → Top-Right → Bottom-Right → Bottom-Left) to compute an exact 3×3 perspective homography.
-  - Base grid starts at a minimum of `2×2` and can be tiled outward in all four directions (**Left / Right / Top / Bottom**) up to a total size of **`25×25` cells**.
+  - Base grid starts at a minimum of `2×2` and can be tiled outward in all four directions (**Left / Right / Top / Bottom**) with no upper grid limit.
   - Adjust boards by dragging the 4 numbered corner handles (`1–4`), 4 edge-midpoint handles, center move handle, or green outward-tiling handles.
   - Fine-tune selected corners with keys **`1–4`** (including Numpad) + **`WASD`** (`10px` default, `Alt` = `1px`, `Shift` = `100px`), or type exact pixel coordinates directly.
   - Customize fill pattern (**Diagonal / Vertical / Horizontal**), **2–4 grayscale tones** (`0–255`), fill opacity, grid line color, and grid line width.
@@ -198,7 +198,7 @@ ooss-draft/
 3. The app automatically switches to **Select (`V`)** so you can refine the alignment:
    - **Drag handles:** Move corners (`1–4`), edge midpoints, or the center handle.
    - **Keyboard micro-nudging:** Press `1`–`4` (or Numpad `1`–`4`) to select specific corners (highlighted in amber), then press `W / A / S / D` to nudge (`10px` default, `Alt` = `1px`, `Shift` = `100px`).
-   - **Extend outward:** Drag the green `↔` / `↕` handles outside the board or use the Inspector steppers to tile outward up to `25×25` total cells.
+   - **Extend outward:** Drag the green `↔` / `↕` handles outside the board or use the Inspector steppers to tile outward as far as needed.
    - **Style the grid:** Adjust pattern, grayscale tones, fill opacity, and grid line color/width in the Inspector.
 
 #### Step 3: Annotate, Measure & Place Mirrors
